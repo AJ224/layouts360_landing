@@ -13,8 +13,8 @@ const root = process.cwd()
 
 /** Mirror of SITE_STATS in lib/company.ts — update both when scale changes. */
 const SCALE = {
-  projects: "16",
-  units: "2,378",
+  projects: "76",
+  units: "6,570",
   users: "66",
 }
 
