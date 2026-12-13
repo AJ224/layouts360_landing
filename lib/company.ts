@@ -22,7 +22,7 @@ export const COMPANY = {
 
 /** Live platform scale shown on the homepage */
 export const SITE_STATS = [
-  { key: "projects", value: "17", labelEn: "Projects", labelHi: "प्रोजेक्ट्स" },
+  { key: "projects", value: "68", labelEn: "Projects", labelHi: "प्रोजेक्ट्स" },
   { key: "units", value: "7,475", labelEn: "Units", labelHi: "यूनिट्स" },
   { key: "users", value: "76", labelEn: "Users", labelHi: "यूज़र्स" },
 ] as const
