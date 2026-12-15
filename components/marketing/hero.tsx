@@ -1,27 +1,13 @@
 "use client"
 
-import dynamic from "next/dynamic"
 import Link from "next/link"
 import Header from "@/components/marketing/header"
 import { HeroAtmosphere } from "@/components/marketing/hero-atmosphere"
+import { HeroScene } from "@/components/marketing/hero-scene"
 import { MarketingButtonLink } from "@/components/ui/marketing-button-link"
 import { PlayCircle } from "lucide-react"
 import type { HomeContent } from "@/lib/i18n/home-content"
 import type { Locale } from "@/lib/i18n/locale"
-
-const TownshipScene = dynamic(
-  () => import("@/components/product/township-scene").then((m) => m.TownshipScene),
-  {
-    ssr: false,
-    loading: () => (
-      <div
-        className="animate-pulse rounded-2xl border border-white/15 bg-[#141414] bg-[url('/images/marketing/layout-terrain-bg.jpg')] bg-cover bg-center sm:rounded-3xl"
-        style={{ aspectRatio: "16 / 10" }}
-        aria-hidden
-      />
-    ),
-  },
-)
 
 type HeroProps = {
   content: HomeContent["hero"]
@@ -100,15 +86,11 @@ export default function Hero({ content, locale }: HeroProps) {
           </nav>
         </div>
 
-        <div
-          className="relative mx-auto mt-10 w-full max-w-5xl sm:mt-16"
-          data-reveal="up"
-          data-intro
-          data-delay="0.85"
-        >
+        {/* No intro reveal here: hiding the poster on boot would delay the largest paint. */}
+        <div className="relative mx-auto mt-10 w-full max-w-5xl sm:mt-16">
           <div className="overflow-hidden rounded-xl border border-white/15 shadow-2xl shadow-black/40 sm:rounded-2xl md:rounded-3xl">
             <div className="aspect-[4/3] sm:aspect-[16/10]">
-              <TownshipScene className="h-full w-full rounded-none border-0" />
+              <HeroScene exploreLabel={content.explore3d} />
             </div>
           </div>
         </div>

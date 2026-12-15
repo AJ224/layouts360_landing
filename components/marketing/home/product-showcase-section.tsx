@@ -228,7 +228,7 @@ function MobileAccordion({
       </ol>
 
       <div className="min-w-0 shrink-0">
-        <StageFrame content={content} active={active} priorityFirst compact />
+        <StageFrame content={content} active={active} compact />
         <p className="mt-2 text-xs text-ground/50">{content.caption}</p>
       </div>
     </div>
@@ -294,12 +294,10 @@ function StaticStack({
 function StageFrame({
   content,
   active,
-  priorityFirst = false,
   compact = false,
 }: {
   content: HomeContent["showcase"]
   active: number
-  priorityFirst?: boolean
   compact?: boolean
 }) {
   return (
@@ -314,7 +312,6 @@ function StageFrame({
           key={s.id}
           stage={s}
           active={active === i}
-          priority={priorityFirst ? i === 0 : i === active}
         />
       ))}
     </div>
@@ -324,11 +321,9 @@ function StageFrame({
 function StageImage({
   stage,
   active,
-  priority = false,
 }: {
   stage: Stage
   active: boolean
-  priority?: boolean
 }) {
   const s = SHOTS[VISUAL[stage.id]]
   return (
@@ -343,9 +338,7 @@ function StageImage({
         src={s.src}
         alt={stage.imageAlt}
         fill
-        priority={priority}
-        loading="eager"
-        unoptimized
+        quality={85}
         sizes="(min-width: 1024px) 60vw, 100vw"
         className="h-full w-full object-contain object-center"
       />

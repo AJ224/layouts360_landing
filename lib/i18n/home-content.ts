@@ -8,6 +8,7 @@ export type HomeContent = {
     subhead: string
     primaryCta: string
     secondaryCta: string
+    explore3d: string
     proofAria: string
     proof: { href: string; prefix: string; name: string }[]
   }
@@ -128,6 +129,7 @@ const EN: HomeContent = {
     subhead: "The moment inventory moves, everyone sees it — no PDF, no Excel, no WhatsApp.",
     primaryCta: "Book a Demo",
     secondaryCta: "See How It Works",
+    explore3d: "Explore in 3D",
     proofAria: "How teams use Layouts360",
     proof: [
       { href: "/digital-layout-maps", prefix: "FOLLOW UP", name: "ENQUIRY" },
@@ -508,6 +510,7 @@ const HI: HomeContent = {
       "प्लॉट बिका या होल्ड हुआ — टीम को उसी वक़्त पता चले। PDF ढूँढने या Excel अपडेट करने का झंझट खत्म।",
     primaryCta: "डेमो बुक करें",
     secondaryCta: "काम कैसे करता है, देखें",
+    explore3d: "3D में देखें",
     proofAria: "टीमें Layouts360 कैसे इस्तेमाल करती हैं",
     proof: [
       { href: "/digital-layout-maps", prefix: "फ़ॉलो-अप", name: "इंक्वायरी" },

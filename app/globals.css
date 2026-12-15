@@ -381,6 +381,14 @@
     opacity: 0.92;
   }
 }
+/* Phones: hold the veils mid-fade. Sixteen endless full-screen fades keep the main thread busy. */
+@media (max-width: 767px) {
+  .hero-dot-veil {
+    animation: none;
+    will-change: auto;
+    opacity: 0.4;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-dot-veil {
     animation: none;

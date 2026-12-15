@@ -1,7 +1,6 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
 import localFont from "next/font/local"
-import { GeistMono } from "geist/font/mono"
 import dynamic from "next/dynamic"
 import { Suspense } from "react"
 import { OrganizationWebSiteSchema } from "@/components/seo/schema"
@@ -17,6 +16,17 @@ const manrope = localFont({
   variable: "--font-manrope",
   display: "swap",
   fallback: ["ui-sans-serif", "system-ui", "Noto Sans Devanagari", "sans-serif"],
+})
+
+// Only used by a few code-style labels, so it must not be preloaded on every page.
+const geistMono = localFont({
+  src: "../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2",
+  variable: "--font-geist-mono",
+  weight: "100 900",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
 })
 
 const Analytics = dynamic(
@@ -118,7 +128,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en-IN" className={`${manrope.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${manrope.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: flags }} />
         <script

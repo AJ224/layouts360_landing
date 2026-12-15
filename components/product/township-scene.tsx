@@ -440,7 +440,17 @@ function canUseWebGL(): boolean {
   }
 }
 
-export function TownshipScene({ className }: { className?: string }) {
+export function TownshipScene({
+  className,
+  onReady,
+  onFail,
+}: {
+  className?: string
+  /** First usable frame: canvas created and models in the scene. */
+  onReady?: () => void
+  /** WebGL is unavailable or the scene threw. */
+  onFail?: () => void
+}) {
   const [hover, setHover] = useState<HoverInfo>(null)
   const [selected, setSelected] = useState<HoverInfo>(null)
   const [reduced, setReduced] = useState(false)
@@ -450,6 +460,7 @@ export function TownshipScene({ className }: { className?: string }) {
   const [statusOn, setStatusOn] = useState(false)
   /** null while probing — never mount <Canvas> until true (avoids Next.js Unhandled Runtime Error). */
   const [webglOk, setWebglOk] = useState<boolean | null>(null)
+  const [onScreen, setOnScreen] = useState(true)
   const shellRef = useRef<HTMLDivElement>(null)
   const bgRef = useRef<HTMLDivElement>(null)
 
@@ -469,6 +480,17 @@ export function TownshipScene({ className }: { className?: string }) {
     return () => ro.disconnect()
   }, [])
 
+  // Auto-rotate renders every frame; stop entirely while scrolled out of view.
+  useEffect(() => {
+    const el = shellRef.current
+    if (!el || typeof IntersectionObserver === "undefined") return
+    const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), {
+      rootMargin: "100px",
+    })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
   const onOrbit = useCallback(
     (azimuth: number, polar: number) => {
       const el = bgRef.current
@@ -484,6 +506,13 @@ export function TownshipScene({ className }: { className?: string }) {
   const active = hover ?? selected
   const showCanvas = webglOk === true && !failed
   const staticOnly = webglOk === false || failed
+  const ready = showCanvas && booted && modelsReady
+
+  useEffect(() => {
+    if (staticOnly) onFail?.()
+    else if (ready) onReady?.()
+  }, [ready, staticOnly, onReady, onFail])
+
   const showLoader = !staticOnly && (webglOk === null || !booted || !modelsReady)
 
   return (
@@ -522,6 +551,7 @@ export function TownshipScene({ className }: { className?: string }) {
           <SceneErrorBoundary onError={() => setFailed(true)}>
             <Canvas
               dpr={[1, 1.5]}
+              frameloop={onScreen ? "always" : "never"}
               camera={{ position: [8, 10, 12], fov: 42, near: 0.5, far: 2000 }}
               gl={{
                 antialias: true,

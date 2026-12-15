@@ -63,6 +63,17 @@ const nextConfig = {
       skipDefaultConversion: true,
     },
   },
+  async headers() {
+    // Files in public/ are served with max-age=0 by default. Names are not hashed, so keep
+    // this at 30 days, and rename a file when its replacement has to show up immediately.
+    return [
+      "/:dir(images|product|models|assets)/:path*",
+      "/:logo(logo-.*\\.svg)",
+    ].map((source) => ({
+      source,
+      headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
+    }))
+  },
   async redirects() {
     return [
       {
